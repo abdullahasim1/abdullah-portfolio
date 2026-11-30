@@ -47,7 +47,7 @@
       <title>Cutting portfolio LCP from 3.7s to 0.9s — a real performance audit</title>
       <link>https://abdullah-asim-dev.vercel.app/blog/lcp-3-7s-to-0-9s</link>
       <guid isPermaLink="true">https://abdullah-asim-dev.vercel.app/blog/lcp-3-7s-to-0-9s</guid>
-      <description>The exact fixes — code-splitting Three.js, deferring the service worker, rAF-throttling mouse handlers — that took my portfolio from a 0.9s LCP and what I measured at each step.</description>
+      <description>The exact fixes — code-splitting Three.js, deferring the service worker, rAF-throttling mouse handlers — that took my portfolio from a 3.7s LCP to 0.9s and what I measured at each step.</description>
       <pubDate>Sat, 12 Sep 2026 00:00:00 GMT</pubDate>
       <author>abdullah.gc.18@gmail.com (Abdullah Bin Asim)</author>
       <category>Performance</category>

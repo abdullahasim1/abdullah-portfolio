@@ -22,7 +22,6 @@ import {
 import { applyPageMeta, metaForPath } from "./lib/pageMeta";
 import { getFeaturedBySlug } from "./data/projects";
 import { getServiceBySlug } from "./data/services";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 /* Pages lazy load — har route apna chunk */
 const About = lazy(() => import("./pages/About"));
@@ -113,10 +112,10 @@ function Section({ children }) {
    Certifications preview, Blog preview, Testimonials, FAQ, Contact
    FULL, CTA. Sirf teen previews bache hain jin ke asal pages hain —
    Projects, Certifications, Blog. */
-function HomePage({ introDone }) {
+function HomePage() {
   return (
     <>
-      <Home introDone={introDone} />
+      <Home />
       <TechTicker />
       <Section>
         <About />
@@ -165,26 +164,22 @@ function SectionPage({ children }) {
   return <div className="pt-20 sm:pt-24">{children}</div>;
 }
 
-function RouteView({ introDone }) {
+function RouteView() {
   const { path } = useRoute();
   const seg = path.split("/").filter(Boolean);
 
   /* Route change: meta apply + (pending section scroll ya top) +
-     ScrollTrigger refresh taake naye page ke reveals sahi chalen.
-     Splash chal raha ho to scroll defer hota hai — introDone true
-     hote hi yehi effect dobara chal kar consume kar leta hai. */
+     ScrollTrigger refresh taake naye page ke reveals sahi chalen. */
   useEffect(() => {
     if (path === "/" && redirectHashToRoute()) return;
     const meta = metaForPath(path);
     if (meta) applyPageMeta({ ...meta, path });
-    if (introDone) {
-      const restore = consumeScrollRestore();
-      if (!consumePendingSection()) {
-        if (restore && restore.path === window.location.pathname && restore.y > 0) {
-          restoreScroll(restore.y);
-        } else {
-          scrollTopNow();
-        }
+    const restore = consumeScrollRestore();
+    if (!consumePendingSection()) {
+      if (restore && restore.path === window.location.pathname && restore.y > 0) {
+        restoreScroll(restore.y);
+      } else {
+        scrollTopNow();
       }
     }
     /* Refresh ek se zyada martaba: home one-pager ke lazy sections
@@ -194,17 +189,19 @@ function RouteView({ introDone }) {
        reh jati hain (2026-11-13 ko stepper/drift isi wajah se galat
        chale). Load event + ek late refresh final layout par le
        aate hain; refresh idempotent hai, koi jump nahi aata. */
-    const timers = [400, 1400, 3000].map((ms) =>
-      setTimeout(() => ScrollTrigger.refresh(), ms),
-    );
-    const onLoad = () => ScrollTrigger.refresh();
+    const refresh = () =>
+      import("gsap/ScrollTrigger").then(({ ScrollTrigger }) =>
+        ScrollTrigger.refresh(),
+      );
+    const timers = [400, 1400, 3000].map((ms) => setTimeout(refresh, ms));
+    const onLoad = () => refresh();
     if (document.readyState === "complete") onLoad();
     else window.addEventListener("load", onLoad);
     return () => {
       timers.forEach(clearTimeout);
       window.removeEventListener("load", onLoad);
     };
-  }, [path, introDone]);
+  }, [path]);
 
   const page = (node) => (
     <Suspense fallback={<div className="py-40" />}>
@@ -212,7 +209,7 @@ function RouteView({ introDone }) {
     </Suspense>
   );
 
-  if (seg.length === 0) return <HomePage introDone={introDone} />;
+  if (seg.length === 0) return <HomePage />;
 
   const [head, tail] = seg;
   if (seg.length === 1) {
@@ -250,28 +247,6 @@ function RouteView({ introDone }) {
 }
 
 function Site() {
-  /* Instant HTML splash (index.html #initial-splash) — React mount se
-     pehle hi dikhta hai. introDone tab tak false jab tak splash ka
-     aa-splash-finish event na aaye (ya splash DOM mein hi na ho). */
-  const [introDone, setIntroDone] = useState(() => {
-    if (typeof window === "undefined") return true;
-    if (window.__aa_splash_done) return true;
-    if (sessionStorage.getItem("aa-splash-seen") === "1") return true;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return true;
-    return !document.getElementById("initial-splash");
-  });
-
-  useEffect(() => {
-    if (introDone) return;
-    if (window.__aa_splash_done || !document.getElementById("initial-splash")) {
-      setIntroDone(true);
-      return;
-    }
-    const onFinish = () => setIntroDone(true);
-    window.addEventListener("aa-splash-finish", onFinish);
-    return () => window.removeEventListener("aa-splash-finish", onFinish);
-  }, [introDone]);
-
   const [isPaletteOpen, setIsPaletteOpen] = useState(false);
 
   /* Purani hash wali blog links (#blog/<slug>) asal page par bhejo */
@@ -282,7 +257,6 @@ function Site() {
 
   useEffect(() => {
     const onKeyDown = (e) => {
-      if (!introDone) return;
       if ((e.metaKey || e.ctrlKey) && (e.key === "k" || e.key === "K")) {
         e.preventDefault();
         setIsPaletteOpen((prev) => !prev);
@@ -297,29 +271,11 @@ function Site() {
       window.removeEventListener("keydown", onKeyDown);
       window.removeEventListener("aa-open-palette", onOpenPalette);
     };
-  }, [introDone]);
-
-  /* Splash ke doran page scroll lock — peeche ki site hilti nahi,
-     reveals apne sahi waqt par hi chalte hain. */
-  useEffect(() => {
-    if (introDone) return;
-    const prev = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    return () => {
-      document.body.style.overflow = prev;
-    };
-  }, [introDone]);
-
-  /* Splash khatam hone par pending section / scroll ka kaam
-     RouteView ka effect (introDone dependency ke sath) khud kar
-     leta hai — yahan alag se kuch nahi karna. */
+  }, []);
 
   return (
     <div className="relative min-h-screen bg-void text-slate-200 overflow-x-clip light:bg-[#F8FAFF] light:text-slate-900">
-      <div
-        inert={!introDone ? true : undefined}
-        aria-hidden={introDone ? undefined : "true"}
-      >
+      <div>
         {/* Skip to content (keyboard users) */}
         <a
           href="#main-content"
@@ -354,12 +310,12 @@ function Site() {
           tabIndex={-1}
           className="relative z-10 focus:outline-none"
         >
-          <RouteView introDone={introDone} />
+          <RouteView />
         </main>
 
         <Footer />
         <ScrollToTop />
-        {introDone && <BusinessHelpWidget />}
+        <BusinessHelpWidget />
         <CommandPalette
           isOpen={isPaletteOpen}
           onClose={() => setIsPaletteOpen(false)}

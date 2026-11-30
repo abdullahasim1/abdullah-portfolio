@@ -11,7 +11,7 @@ This is the story of how it was built, what worked, and what I would do differen
 
 ## The problem
 
-A recruiter hiring for one role routinely faces hundreds of applications. The actual workflow looks like this: open resume, skim for 30 seconds, make a gut call, move on — then, for the shortlisted few, write personalized outreach emails, remember to follow up, and track everything in a spreadsheet. It is slow, inconsistent, and the follow-up is where great candidates silently slip away. Studies of hiring funnels consistently show that response speed is one of the biggest factors in whether a good candidate stays engaged — and manual processes are never fast.
+A recruiter hiring for one role routinely faces hundreds of applications. The actual workflow looks like this: open resume, skim for 30 seconds, make a gut call, move on — then, for the shortlisted few, write personalized outreach emails, remember to follow up, and track everything in a spreadsheet. It is slow, inconsistent, and the follow-up is where great candidates silently slip away. In my experience, response speed is one of the biggest factors in whether a good candidate stays engaged — and manual processes are never fast.
 
 The goal for HireGen AI was not "AI that hires people." It was narrower and more useful: **automate the repetitive communication and screening mechanics so humans spend their time on judgment calls.**
 
@@ -27,7 +27,7 @@ The goal for HireGen AI was not "AI that hires people." It was narrower and more
 
 ## The stack
 
-HireGen AI is built on **Next.js (App Router)** with **TypeScript**, **Neon serverless Postgres** for data, and generative AI models for the matching and reasoning layer. I deliberately kept the architecture boring where it could be: the interesting complexity lives in the AI evaluation pipeline and the email orchestration, not in exotic infrastructure. For client projects with similar needs, I often implement the orchestration layer in **n8n** — its visual workflows, retry handling, and 400+ integrations make it ideal for the "connect AI decisions to real-world actions" part of systems like this.
+HireGen AI is built on **Next.js (App Router)** with **TypeScript**, **Neon serverless Postgres** for data, and generative AI models for the matching and reasoning layer. I deliberately kept the architecture boring where it could be: the interesting complexity lives in the AI evaluation pipeline and the email orchestration, not in exotic infrastructure. For client projects with similar needs, I often implement the orchestration layer in **n8n** — its visual workflows, retry handling, and large integration library make it ideal for the "connect AI decisions to real-world actions" part of systems like this.
 
 ## What it taught me about automation that ships
 
@@ -60,3 +60,9 @@ It depends on scope — a single automated email sequence is a small project; a 
 HireGen AI worked because it automated the tedious mechanics of hiring communication while keeping humans firmly in charge of decisions. That is the pattern I bring to every automation project: find the repetitive communication layer, automate it reliably, and let people spend their time on judgment.
 
 If you need AI automation, agent workflows, or hiring-tech built — freelance or as a full-time remote hire — [let's talk](https://abdullah-asim-dev.vercel.app/#contact).
+
+## Sources
+
+- [n8n integrations directory](https://n8n.io/integrations) — official directory behind the integration-library claim above.
+- [n8n integrations documentation](https://docs.n8n.io/integrations/) — official docs for the HTTP Request and code nodes used in orchestration work.
+- The HireGen AI architecture, timelines and cost framing are my own project notes — first-hand observations, not published benchmarks.

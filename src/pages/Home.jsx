@@ -1,12 +1,8 @@
 import React, { useEffect, useRef } from "react";
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import MagneticButton from "../components/MagneticButton";
 import { goSection } from "../lib/router";
 import { techStack } from "../data/techLogos";
 import { certifications } from "../data/certifications";
-
-gsap.registerPlugin(ScrollTrigger);
 
 const stats = [
   { icon: "code", num: "25+", label: "Projects Completed" },
@@ -93,43 +89,49 @@ function HeroChip({ item, className = "", delay = "0s" }) {
   );
 }
 
-function Home({ introDone = true }) {
+function Home() {
   const sectionRef = useRef(null);
   const visualRef = useRef(null);
 
   useEffect(() => {
-    if (!introDone || !sectionRef.current) return;
-    const ctx = gsap.context(() => {
-      /* Sirf transform animate karo — opacity 0 se start karne par LCP
-         element JS chalne tak invisible rehta tha. Content pehli paint se
-         visible hai, animation sirf movement hai. */
-      gsap.from("[data-hero-stagger]", {
-        y: 30,
-        duration: 1.1,
-        stagger: 0.13,
-        ease: "power3.out",
-        delay: 0.15,
-      });
-    }, sectionRef);
-    return () => ctx.revert();
-  }, [introDone]);
+    if (!sectionRef.current) return undefined;
+    let cancelled = false;
+    let ctx;
+    let tween;
 
-  /* Hero visual par halka scroll parallax — inkwell-style scrub feel */
-  useEffect(() => {
-    if (!visualRef.current) return;
-    const tween = gsap.to(visualRef.current, {
-      yPercent: 6,
-      ease: "none",
-      scrollTrigger: {
-        trigger: sectionRef.current,
-        start: "top top",
-        end: "bottom top",
-        scrub: 0.6,
+    Promise.all([import("gsap"), import("gsap/ScrollTrigger")]).then(
+      ([{ gsap }, { ScrollTrigger }]) => {
+        if (cancelled) return;
+        gsap.registerPlugin(ScrollTrigger);
+        ctx = gsap.context(() => {
+          gsap.from("[data-hero-stagger]", {
+            y: 30,
+            duration: 1.1,
+            stagger: 0.13,
+            ease: "power3.out",
+            delay: 0.15,
+          });
+        }, sectionRef);
+        if (visualRef.current) {
+          tween = gsap.to(visualRef.current, {
+            yPercent: 6,
+            ease: "none",
+            scrollTrigger: {
+              trigger: sectionRef.current,
+              start: "top top",
+              end: "bottom top",
+              scrub: 0.6,
+            },
+          });
+        }
       },
-    });
+    );
+
     return () => {
-      tween.scrollTrigger?.kill();
-      tween.kill();
+      cancelled = true;
+      ctx?.revert();
+      tween?.scrollTrigger?.kill();
+      tween?.kill();
     };
   }, []);
 

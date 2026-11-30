@@ -44,3 +44,10 @@ A `setTimeout(() => mountBackground(), 2000)` fires during a user's scroll and c
 ## Rule of thumb
 
 If a chunk contains **zero bytes of content the user came for**, it must not be in the critical path. Split it, preload-guard it, and verify on a throttled mobile profile — not in your devtools on fibre.
+
+## Sources
+
+- [Vite build features](https://vite.dev/guide/features#build-optimizations) — official docs for code splitting and generated `modulepreload` directives.
+- [React `lazy`](https://react.dev/reference/react/lazy) — official reference for deferring component code behind `<Suspense>`.
+- [MDN: `requestIdleCallback()`](https://developer.mozilla.org/en-US/docs/Web/API/Window/requestIdleCallback) — primary reference for idle-deferred work.
+- Bundle-splitting and throttled-profile observations are my own measurements on this portfolio, not third-party benchmarks.

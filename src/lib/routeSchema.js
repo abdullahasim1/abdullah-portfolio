@@ -41,8 +41,11 @@ export function projectsItemList() {
     itemListElement: featuredProjects.map((p, i) => ({
       "@type": "ListItem",
       position: i + 1,
-      name: p.title,
-      url: `${SITE_URL}/projects/${projectSlug(p)}`,
+      item: {
+        "@type": "CreativeWork",
+        name: p.title,
+        url: `${SITE_URL}/projects/${projectSlug(p)}`,
+      },
     })),
   };
 }
@@ -77,8 +80,11 @@ export function blogItemList(posts) {
     itemListElement: posts.map((p, i) => ({
       "@type": "ListItem",
       position: i + 1,
-      name: p.title,
-      url: `${SITE_URL}/blog/${p.slug}`,
+      item: {
+        "@type": "BlogPosting",
+        name: p.title,
+        url: `${SITE_URL}/blog/${p.slug}`,
+      },
     })),
   };
 }
@@ -121,7 +127,7 @@ export function personNode() {
     name: "Abdullah Bin Asim",
     url: `${SITE_URL}/`,
     jobTitle: "AI Cloud Engineer & Full Stack Developer",
-    email: `mailto:${SITE_EMAIL}`,
+    email: SITE_EMAIL,
     sameAs: [
       "https://github.com/abdullahasim1",
       "https://www.linkedin.com/in/abdullahasim1/",
@@ -162,20 +168,12 @@ export function serviceNode(service) {
     name: service.title,
     description: service.short,
     url: `${SITE_URL}/services/${service.slug}`,
-    serviceType: service.title,
+    serviceType: [service.title, ...service.deliverables],
     provider: { "@id": PERSON_ID },
     areaServed: [
       { "@type": "Country", name: "Pakistan" },
       { "@type": "Place", name: "Worldwide (remote)" },
     ],
-    hasOfferCatalog: {
-      "@type": "OfferCatalog",
-      name: `${service.title} deliverables`,
-      itemListElement: service.deliverables.map((item) => ({
-        "@type": "Offer",
-        itemOffered: { "@type": "Service", name: item },
-      })),
-    },
   };
 }
 

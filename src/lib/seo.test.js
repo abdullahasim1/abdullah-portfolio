@@ -95,7 +95,7 @@ describe("routeSchema builders", () => {
     expect(list.itemListElement).toHaveLength(featuredProjects.length);
     list.itemListElement.forEach((item, i) => {
       expect(item.position).toBe(i + 1);
-      expect(item.url).toBe(
+      expect(item.item.url).toBe(
         `https://abdullah-asim-dev.vercel.app/projects/${projectSlug(featuredProjects[i])}`,
       );
     });
@@ -141,7 +141,7 @@ describe("routeSchema builders", () => {
       { slug: "b-post", title: "B Post" },
     ]);
     expect(list.itemListElement).toHaveLength(2);
-    expect(list.itemListElement[1].url).toBe(
+    expect(list.itemListElement[1].item.url).toBe(
       "https://abdullah-asim-dev.vercel.app/blog/b-post",
     );
   });
@@ -179,4 +179,19 @@ describe("agent-readable files list every post", () => {
       }
     });
   }
+});
+
+describe("sitemap freshness", () => {
+  const entries = [
+    ...readRoot("public/sitemap.xml").matchAll(/<url>([\s\S]*?)<\/url>/g),
+  ].map((m) => m[1]);
+
+  it("every sitemap URL has a valid lastmod", () => {
+    expect(entries.length).toBeGreaterThan(0);
+    for (const entry of entries) {
+      expect(entry, entry).toMatch(
+        /<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/,
+      );
+    }
+  });
 });

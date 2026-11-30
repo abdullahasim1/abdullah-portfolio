@@ -7,21 +7,21 @@
     <meta name="robots" content="index, follow" />
     <meta name="theme-color" content="#F8FAFF" />
     <title>Cutting portfolio LCP from 3.7s to 0.9s — a real performance audit</title>
-    <meta name="description" content="The exact fixes — code-splitting Three.js, deferring the service worker, rAF-throttling mouse handlers — that took my portfolio from a 0.9s LCP and what I measured at each step." />
+    <meta name="description" content="The exact fixes — code-splitting Three.js, deferring the service worker, rAF-throttling mouse handlers — that took my portfolio from a 3.7s LCP to 0.9s and what I measured at each step." />
     <link rel="canonical" href="https://abdullah-asim-dev.vercel.app/blog/lcp-3-7s-to-0-9s" />
     <meta property="og:type" content="article" />
     <meta property="og:url" content="https://abdullah-asim-dev.vercel.app/blog/lcp-3-7s-to-0-9s" />
     <meta property="og:title" content="Cutting portfolio LCP from 3.7s to 0.9s — a real performance audit" />
-    <meta property="og:description" content="The exact fixes — code-splitting Three.js, deferring the service worker, rAF-throttling mouse handlers — that took my portfolio from a 0.9s LCP and what I measured at each step." />
+    <meta property="og:description" content="The exact fixes — code-splitting Three.js, deferring the service worker, rAF-throttling mouse handlers — that took my portfolio from a 3.7s LCP to 0.9s and what I measured at each step." />
     <meta property="og:image" content="https://abdullah-asim-dev.vercel.app/blog/lcp-3-7s-to-0-9s.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Cutting portfolio LCP from 3.7s to 0.9s — a real performance audit" />
-    <meta property="og:site_name" content="Abdullah Asim — Portfolio" />
+    <meta property="og:site_name" content="Abdullah Bin Asim — Portfolio" />
     <meta property="og:locale" content="en_US" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Cutting portfolio LCP from 3.7s to 0.9s — a real performance audit" />
-    <meta name="twitter:description" content="The exact fixes — code-splitting Three.js, deferring the service worker, rAF-throttling mouse handlers — that took my portfolio from a 0.9s LCP and what I measured at each step." />
+    <meta name="twitter:description" content="The exact fixes — code-splitting Three.js, deferring the service worker, rAF-throttling mouse handlers — that took my portfolio from a 3.7s LCP to 0.9s and what I measured at each step." />
     <meta name="twitter:image" content="https://abdullah-asim-dev.vercel.app/blog/lcp-3-7s-to-0-9s.jpg" />
     <meta name="twitter:image:alt" content="Cutting portfolio LCP from 3.7s to 0.9s — a real performance audit" />
     <link rel="stylesheet" href="/fonts.css" />
@@ -126,6 +126,13 @@
 </tr>
 </tbody></table>
 <p>The lesson: <strong>performance is mostly subtraction.</strong> Defer the decoration, keep the content, and measure on a phone — not on the laptop that wrote the code.</p>
+<h2>Sources</h2>
+<ul>
+<li><a href="https://web.dev/articles/lcp">Largest Contentful Paint (LCP)</a> — the Core Web Vital I optimized, including the 2.5s &quot;good&quot; threshold.</li>
+<li><a href="https://developer.chrome.com/docs/lighthouse/performance/performance-scoring">How Lighthouse calculates the Performance score</a> — why LCP and TBT dominate the lab score.</li>
+<li><a href="https://developer.chrome.com/docs/crux/">Chrome User Experience Report (CrUX)</a> — field-data context for real-user measurements.</li>
+<li>The before/after LCP and TBT numbers above are my own Lighthouse/CrUX measurements on a mid-range phone profile, not third-party benchmarks.</li>
+</ul>
 </div>
         <p class="author-bio">Written by <a href="/">Abdullah Bin Asim</a> — AI Cloud Engineer &amp; Full-Stack Developer in Lahore, Pakistan. <a href="/projects">Projects</a> &middot; <a href="/#contact">Work with me</a>.</p>
       </article>
@@ -137,7 +144,7 @@
     </main>
     <footer class="foot"><a href="/">Home</a> &middot; <a href="/blog">Blog</a></footer>
     <script type="application/ld+json">
-      {"@context":"https://schema.org","@type":"BlogPosting","headline":"Cutting portfolio LCP from 3.7s to 0.9s — a real performance audit","description":"The exact fixes — code-splitting Three.js, deferring the service worker, rAF-throttling mouse handlers — that took my portfolio from a 0.9s LCP and what I measured at each step.","datePublished":"2026-09-12","dateModified":"2026-09-12","url":"https://abdullah-asim-dev.vercel.app/blog/lcp-3-7s-to-0-9s","author":{"@type":"Person","@id":"https://abdullah-asim-dev.vercel.app/#person","name":"Abdullah Bin Asim","url":"https://abdullah-asim-dev.vercel.app/"},"publisher":{"@type":"Organization","@id":"https://abdullah-asim-dev.vercel.app/#organization","name":"Abdullah Asim — Portfolio","url":"https://abdullah-asim-dev.vercel.app/","logo":{"@type":"ImageObject","url":"https://abdullah-asim-dev.vercel.app/icon-512.png","width":512,"height":512}},"mainEntityOfPage":"https://abdullah-asim-dev.vercel.app/blog/lcp-3-7s-to-0-9s","image":"https://abdullah-asim-dev.vercel.app/blog/lcp-3-7s-to-0-9s.jpg"}
+      {"@context":"https://schema.org","@type":"BlogPosting","headline":"Cutting portfolio LCP from 3.7s to 0.9s — a real performance audit","description":"The exact fixes — code-splitting Three.js, deferring the service worker, rAF-throttling mouse handlers — that took my portfolio from a 3.7s LCP to 0.9s and what I measured at each step.","datePublished":"2026-09-12","dateModified":"2026-09-12","url":"https://abdullah-asim-dev.vercel.app/blog/lcp-3-7s-to-0-9s","author":{"@type":"Person","@id":"https://abdullah-asim-dev.vercel.app/#person","name":"Abdullah Bin Asim","url":"https://abdullah-asim-dev.vercel.app/"},"publisher":{"@type":"Organization","@id":"https://abdullah-asim-dev.vercel.app/#organization","name":"Abdullah Bin Asim — Portfolio","url":"https://abdullah-asim-dev.vercel.app/","logo":{"@type":"ImageObject","url":"https://abdullah-asim-dev.vercel.app/icon-512.png","width":512,"height":512}},"mainEntityOfPage":"https://abdullah-asim-dev.vercel.app/blog/lcp-3-7s-to-0-9s","image":"https://abdullah-asim-dev.vercel.app/blog/lcp-3-7s-to-0-9s.jpg"}
     </script>
     <script type="application/ld+json">
       {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://abdullah-asim-dev.vercel.app/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://abdullah-asim-dev.vercel.app/blog"},{"@type":"ListItem","position":3,"name":"Cutting portfolio LCP from 3.7s to 0.9s — a real performance audit","item":"https://abdullah-asim-dev.vercel.app/blog/lcp-3-7s-to-0-9s"}]}

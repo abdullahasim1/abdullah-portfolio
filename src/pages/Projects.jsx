@@ -8,7 +8,6 @@ gsap.registerPlugin(ScrollTrigger);
 import { useGithubRepos } from "../hooks/useGithubRepos";
 import TiltCard from "../components/TiltCard";
 import RepoCard from "../components/RepoCard";
-import { track } from "../lib/analytics";
 import { Link } from "../lib/router";
 import {
   featuredProjects,
@@ -20,6 +19,10 @@ import {
   STATIC_REPOS,
   resolveLiveLink,
 } from "../data/projects";
+
+function track(name, props) {
+  import("../lib/analytics").then((m) => m.track(name, props));
+}
 
 /* Featured project categories — filter tabs ke liye (repoName keyed) */
 const FEATURED_CATEGORIES = {

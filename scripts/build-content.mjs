@@ -7,6 +7,7 @@
  *
  * Usage: node scripts/build-content.mjs
  */
+import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -61,6 +62,21 @@ function escapeXml(str = "") {
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;");
+}
+
+/** Source file ka last committed date — sitemap lastmod ke liye.
+    Shallow clone / git na hone par undefined return karta hai. */
+function sourceLastmod(rel) {
+  try {
+    const date = execFileSync(
+      "git",
+      ["log", "-1", "--format=%cs", "--", rel],
+      { cwd: ROOT, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] },
+    ).trim();
+    return /^\d{4}-\d{2}-\d{2}$/.test(date) ? date : undefined;
+  } catch {
+    return undefined;
+  }
 }
 
 function loadPosts() {
@@ -137,16 +153,38 @@ function writeSitemap(posts) {
     { loc: `${SITE_URL}/certifications`, priority: "0.8" },
     { loc: `${SITE_URL}/blog`, priority: "0.8" },
   ];
+  const routeSources = {
+    services: "src/data/services.js",
+    projects: "src/data/projects.js",
+    certifications: "src/data/certifications.js",
+    blog: "content/posts",
+  };
+  const serviceLastmod = sourceLastmod(routeSources.services);
+  const projectLastmod = sourceLastmod(routeSources.projects);
   const urls = [
-    { loc: `${SITE_URL}/`, changefreq: "weekly", priority: "1.0" },
-    ...staticRoutes.map((r) => ({ ...r, changefreq: "monthly" })),
+    {
+      loc: `${SITE_URL}/`,
+      lastmod: sourceLastmod("index.html"),
+      changefreq: "weekly",
+      priority: "1.0",
+    },
+    ...staticRoutes.map((r) => ({
+      ...r,
+      lastmod:
+        r.loc === `${SITE_URL}/blog`
+          ? (posts[0]?.date ?? sourceLastmod(routeSources.blog))
+          : sourceLastmod(routeSources[r.loc.split("/").pop()]),
+      changefreq: "monthly",
+    })),
     ...services.map((s) => ({
       loc: `${SITE_URL}/services/${s.slug}`,
+      lastmod: serviceLastmod,
       changefreq: "monthly",
       priority: "0.8",
     })),
     ...featuredProjects.map((p) => ({
       loc: `${SITE_URL}/projects/${PROJECT_SLUGS[p.repoName] ?? p.repoName}`,
+      lastmod: projectLastmod,
       changefreq: "monthly",
       priority: "0.7",
     })),

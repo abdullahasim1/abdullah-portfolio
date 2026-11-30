@@ -21,18 +21,12 @@
   color: var(--aa-ink);
   background: #f8f9ff;
   font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  /* Fully opaque from first paint — no opacity fade-in, warna prerendered
-     #root content splash se pehle flash karta hai. Sirf content animate. */
   opacity: 1;
 }
 
-/* App content tab tak na dikhe jab tak splash zinda hai */
-html:not(.aa-splash-skip) #root {
-  visibility: hidden;
-}
-html.aa-splash-skip #root,
-html.aa-splash-done #root {
-  visibility: visible;
+/* Splash decorative hai — app content hamesha paint hota hai (LCP). */
+#root {
+  visibility: visible !important;
 }
 
 .aa-splash-bg {
@@ -389,12 +383,12 @@ html.aa-splash-done #root {
 .aa-skip:hover { background: #fff; transform: translateY(-2px); box-shadow: 0 8px 20px rgba(98,76,181,.13); }
 .aa-skip span { margin-left: 5px; }
 
-.aa-splash--leaving { animation: aa-screen-out 560ms cubic-bezier(.6,0,.8,.2) forwards; pointer-events: none; }
-.aa-splash--leaving .aa-splash-content { animation: aa-content-out 560ms ease forwards; }
+.aa-splash--leaving { animation: aa-screen-out 80ms ease-out forwards; pointer-events: none; }
+.aa-splash--leaving .aa-splash-content { animation: aa-content-out 80ms ease forwards; }
 
 /* Content-only entrance (screen itself stays opaque; transform nahi —
    media-query scale/translate overrides rehne dete hain) */
-.aa-splash-content { animation: aa-content-in 520ms cubic-bezier(.2,.8,.2,1) both; }
+.aa-splash-content { animation: aa-content-in 160ms ease-out both; }
 @keyframes aa-content-in {
   from { opacity: 0; }
   to { opacity: 1; }

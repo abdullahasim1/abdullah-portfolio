@@ -37,3 +37,11 @@ Token accounting, caching repeated context, right-sizing models, and monitoring 
 If you are already shipping LLM features and want a structured, AWS-flavoured mental model for production GenAI — yes. If you have never called an API with a prompt, start smaller first.
 
 The certification is a checkpoint. The actual skill is knowing **why** a pipeline behaves the way it does.
+
+If you want help applying these patterns in production, see [AWS cloud & serverless services](https://abdullah-asim-dev.vercel.app/services/aws-cloud-serverless) and my [certifications](https://abdullah-asim-dev.vercel.app/certifications).
+
+## Sources
+
+- [AWS Certified Generative AI Developer — Professional](https://aws.amazon.com/certification/certified-generative-ai-developer-professional) — official exam overview and target-candidate guidance.
+- [Official exam guide](https://docs.aws.amazon.com/aws-certification/latest/ai-professional-01/ai-professional-01.html) — the domain outline behind my four study blocks.
+- [Amazon Bedrock documentation](https://docs.aws.amazon.com/bedrock/latest/userguide/) — primary reference for model access, RAG and guardrails.

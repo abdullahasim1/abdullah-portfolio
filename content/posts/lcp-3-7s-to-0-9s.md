@@ -1,6 +1,6 @@
 ---
 title: Cutting portfolio LCP from 3.7s to 0.9s — a real performance audit
-description: The exact fixes — code-splitting Three.js, deferring the service worker, rAF-throttling mouse handlers — that took my portfolio from a 0.9s LCP and what I measured at each step.
+description: The exact fixes — code-splitting Three.js, deferring the service worker, rAF-throttling mouse handlers — that took my portfolio from a 3.7s LCP to 0.9s and what I measured at each step.
 date: 2026-09-12
 tags: Performance, Vite, Three.js, Core Web Vitals
 ---
@@ -34,3 +34,10 @@ The cursor follower and tilt cards attached raw `mousemove` listeners that ran l
 | 3D on first load | yes | no |
 
 The lesson: **performance is mostly subtraction.** Defer the decoration, keep the content, and measure on a phone — not on the laptop that wrote the code.
+
+## Sources
+
+- [Largest Contentful Paint (LCP)](https://web.dev/articles/lcp) — the Core Web Vital I optimized, including the 2.5s "good" threshold.
+- [How Lighthouse calculates the Performance score](https://developer.chrome.com/docs/lighthouse/performance/performance-scoring) — why LCP and TBT dominate the lab score.
+- [Chrome User Experience Report (CrUX)](https://developer.chrome.com/docs/crux/) — field-data context for real-user measurements.
+- The before/after LCP and TBT numbers above are my own Lighthouse/CrUX measurements on a mid-range phone profile, not third-party benchmarks.

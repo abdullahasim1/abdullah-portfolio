@@ -1,7 +1,6 @@
 import React, { useState, useRef, useEffect } from "react";
 import { siWhatsapp, siGithub } from "simple-icons";
 import { useScrollReveal } from "../hooks";
-import { track } from "../lib/analytics";
 
 const EMAIL = "abdullah.gc.18@gmail.com";
 /* Web3Forms (free) — https://web3forms.com se email daal kar access key lein.
@@ -9,6 +8,10 @@ const EMAIL = "abdullah.gc.18@gmail.com";
 const WEB3FORMS_ACCESS_KEY = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY || "";
 
 const MIN_FILL_TIME = 1500; // 1.5s — bots instant submit karte hain
+
+function track(name, props) {
+  import("../lib/analytics").then((m) => m.track(name, props));
+}
 
 const contactInfo = [
   { kind: "mail", title: "Email", value: EMAIL, link: `mailto:${EMAIL}`, external: false },
