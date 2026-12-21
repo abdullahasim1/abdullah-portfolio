@@ -8,7 +8,7 @@ export const SITE_NAME = "Abdullah Asim — Portfolio";
 export const DEFAULT_TITLE =
   "Abdullah Bin Asim — AI Cloud Engineer, Lahore, Pakistan";
 export const DEFAULT_DESCRIPTION =
-  "AI Cloud Engineer at Experts Cloud in Lahore, Pakistan — AWS Generative AI Professional & Claude Certified Architect. Bedrock, RAG, serverless and n8n automation.";
+  "AI Cloud Engineer at Experts Cloud, Lahore, Pakistan — AWS Generative AI Professional & Claude Certified Architect. Bedrock, RAG, serverless, n8n.";
 
 /** @type {Record<string, { title: string, description: string }>} */
 /* One-pager (2026-11-13): sirf asal pages ki meta — About / Skills /

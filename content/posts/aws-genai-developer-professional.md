@@ -1,6 +1,6 @@
 ---
 title: AWS Certified Generative AI Developer (Professional) — my study path
-description: A practical, exam-aligned breakdown of how I prepared for the AWS Generative AI Developer Professional certification — Bedrock, RAG, evaluation, safety, and cost trade-offs.
+description: How I prepared for the AWS Generative AI Developer Professional certification — Bedrock, RAG, evaluation, safety, and cost trade-offs.
 date: 2026-07-15
 tags: AWS, Generative AI, Certification, Bedrock
 ---
@@ -42,6 +42,6 @@ If you want help applying these patterns in production, see [AWS cloud & serverl
 
 ## Sources
 
-- [AWS Certified Generative AI Developer — Professional](https://aws.amazon.com/certification/certified-generative-ai-developer-professional) — official exam overview and target-candidate guidance.
+- [AWS Certified Generative AI Developer — Professional](https://aws.amazon.com/certification/certified-generative-ai-developer-professional/) — official exam overview and target-candidate guidance.
 - [Official exam guide](https://docs.aws.amazon.com/aws-certification/latest/ai-professional-01/ai-professional-01.html) — the domain outline behind my four study blocks.
 - [Amazon Bedrock documentation](https://docs.aws.amazon.com/bedrock/latest/userguide/) — primary reference for model access, RAG and guardrails.

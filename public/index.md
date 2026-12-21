@@ -4,7 +4,7 @@
 
 - Portfolio: https://abdullah-asim-dev.vercel.app/
 - GitHub: https://github.com/abdullahasim1
-- LinkedIn: https://www.linkedin.com/in/abdullahasim1/
+- LinkedIn: https://www.linkedin.com/in/abdullahasim1
 - Credly: https://www.credly.com/users/abdullah-bin-asim.ed30d504
 - Email: abdullah.gc.18@gmail.com
 
@@ -71,4 +71,4 @@ RSS: https://abdullah-asim-dev.vercel.app/rss.xml
 
 - Email: abdullah.gc.18@gmail.com
 - GitHub: https://github.com/abdullahasim1
-- LinkedIn: https://www.linkedin.com/in/abdullahasim1/
+- LinkedIn: https://www.linkedin.com/in/abdullahasim1

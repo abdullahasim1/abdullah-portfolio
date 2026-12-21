@@ -130,7 +130,7 @@ export function personNode() {
     email: SITE_EMAIL,
     sameAs: [
       "https://github.com/abdullahasim1",
-      "https://www.linkedin.com/in/abdullahasim1/",
+      "https://www.linkedin.com/in/abdullahasim1",
       "https://www.credly.com/users/abdullah-bin-asim.ed30d504",
       "https://www.credential.net/profile/abdullahbinsim860299/wallet",
       "https://www.instagram.com/abdullah_asim2",
