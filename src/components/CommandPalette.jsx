@@ -103,14 +103,14 @@ action: () => goSection("testimonials"),
     group: "Quick Actions",
     icon: "💼",
     action: () =>
-      window.open("https://www.linkedin.com/in/abdullahasim1/", "_blank", "noopener,noreferrer"),
+      window.open("https://www.linkedin.com/in/abdullahasim1", "_blank", "noopener,noreferrer"),
   },
   {
     id: "act-whatsapp",
     label: "Chat on WhatsApp",
     group: "Quick Actions",
     icon: "📱",
-    action: () => window.open("https://wa.link/o1bqnp", "_blank", "noopener,noreferrer"),
+    action: () => window.open("https://api.whatsapp.com/send?phone=923070796208", "_blank", "noopener,noreferrer"),
   },
   {
     id: "act-copy-email",

@@ -1,6 +1,6 @@
 ---
-title: How I automated hiring communication with AI workflows — a HireGen AI case study
-description: Case study: building HireGen AI, a hiring automation platform with AI resume matching, automated candidate email sequences, and skill-gap analytics — and what it taught me about automation that actually ships.
+title: How I automated hiring with AI workflows — HireGen AI case study
+description: Case study: HireGen AI, a hiring platform with AI resume matching, automated candidate emails, and skill-gap analytics that actually ships.
 date: 2026-10-02
 tags: Case Study, AI Agents, Automation, n8n
 ---
@@ -64,5 +64,5 @@ If you need AI automation, agent workflows, or hiring-tech built — freelance o
 ## Sources
 
 - [n8n integrations directory](https://n8n.io/integrations) — official directory behind the integration-library claim above.
-- [n8n integrations documentation](https://docs.n8n.io/integrations/) — official docs for the HTTP Request and code nodes used in orchestration work.
+- [n8n integrations documentation](https://docs.n8n.io/integrations) — official docs for the HTTP Request and code nodes used in orchestration work.
 - The HireGen AI architecture, timelines and cost framing are my own project notes — first-hand observations, not published benchmarks.

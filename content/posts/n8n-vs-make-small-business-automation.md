@@ -1,5 +1,5 @@
 ---
-title: n8n vs Make.com for small business automation — an honest 2026 comparison
+title: n8n vs Make.com for small business automation — 2026 comparison
 description: n8n vs Make.com compared on pricing, self-hosting, ease of use, integrations, and AI — plus a simple framework for which one your small business should pick.
 date: 2026-10-02
 tags: n8n, Make.com, Automation, Small Business
@@ -15,9 +15,9 @@ n8n and Make.com (formerly Integromat) are the two serious alternatives to Zapie
 | --- | --- | --- |
 | Billing unit | Credits (formerly operations) per module action ([official pricing](https://www.make.com/en/pricing)) | Workflow executions, not steps, on Cloud; none on self-hosted ([official pricing](https://n8n.io/pricing/)) |
 | Entry price | Free tier; paid plans listed from about **$12/month for 10k credits** ([official pricing](https://www.make.com/en/pricing)) | Free self-hosted Community Edition; Cloud plans listed from about **€20/month billed annually** ([official pricing](https://n8n.io/pricing/)) |
-| Self-hosting | SaaS-only | Docker/self-host supported ([official docs](https://docs.n8n.io/hosting/installation/)) |
+| Self-hosting | SaaS-only | Docker/self-host supported ([official docs](https://docs.n8n.io/hosting/installation)) |
 | Learning curve | Gentler visual builder — my first-hand impression | Steeper concepts (credentials, expressions, code) — my first-hand impression |
-| Custom code | Limited; custom functions on higher tiers ([official pricing](https://www.make.com/en/pricing)) | First-class JavaScript/Python and HTTP nodes ([official docs](https://docs.n8n.io/integrations/)) |
+| Custom code | Limited; custom functions on higher tiers ([official pricing](https://www.make.com/en/pricing)) | First-class JavaScript/Python and HTTP nodes ([official docs](https://docs.n8n.io/integrations)) |
 | Best for | Moderate volume, mainstream SaaS, fastest setup | High volume, data control, AI agents, custom integrations |
 
 Listed prices are from the official pages at time of writing; verify current rates before budgeting.
@@ -86,5 +86,5 @@ If you want a second opinion before choosing, see [AI & workflow automation serv
 
 - [Make pricing](https://www.make.com/en/pricing) — official credit billing, plan entry prices and custom-functions availability.
 - [n8n pricing](https://n8n.io/pricing/) — official execution-based Cloud plans and the self-hosted Community Edition.
-- [n8n integrations documentation](https://docs.n8n.io/integrations/) — official docs for built-in, HTTP Request and code nodes.
-- [n8n installation documentation](https://docs.n8n.io/hosting/installation/) — official self-hosting reference.
+- [n8n integrations documentation](https://docs.n8n.io/integrations) — official docs for built-in, HTTP Request and code nodes.
+- [n8n installation documentation](https://docs.n8n.io/hosting/installation) — official self-hosting reference.

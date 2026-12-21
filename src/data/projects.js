@@ -154,7 +154,7 @@ export const featuredProjects = [
     description:
       "Modern job portal with employer listings, candidate profiles, and application management.",
     tags: ["TypeScript", "React", "Next.js", "Tailwind"],
-    liveLink: "https://job-recuitment.vercel.app",
+    liveLink: "https://job-recuitment.vercel.app/signup",
     status: "live",
     gradient: "from-indigo-500 to-blue-600",
     emoji: "💼",
@@ -369,12 +369,15 @@ export const TOTAL_REPO_COUNT = 32;
    - GENAI: GitHub homepage (genai-orcin-sigma.vercel.app) 404 hai;
      asal live deployment hiregen-ai.vercel.app hai (HTTP 200).
    - Business-Help: GitHub homepage (business-help-phi.vercel.app)
-     404 hai; live-verified deployment clone-bussiness-help hai (200).
+     404 hai; asal deployment clone-bussiness-help API-only hai
+     (root 404, widget.js 200) — koi public demo page nahi, is liye
+     live link null hai taake visitors 404 par na jayein (Ahrefs
+     broken-link warning, 2026-12-21). Widget portfolio par hi live hai.
  */
 /** @type {Record<string, string | null>} */
 export const LIVE_URL_OVERRIDES = {
   GENAI: "https://hiregen-ai.vercel.app",
-  "Business-Help": "https://clone-bussiness-help.vercel.app",
+  "Business-Help": null,
 };
 
 /**
