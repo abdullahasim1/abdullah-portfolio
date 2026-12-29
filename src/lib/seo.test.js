@@ -12,6 +12,7 @@ import {
   certificationsItemList,
   blogItemList,
   projectWorkNode,
+  projectProductNode,
   PERSON_ID,
 } from "./routeSchema";
 
@@ -154,6 +155,21 @@ describe("routeSchema builders", () => {
     expect(node.mainEntityOfPage).toBe(
       "https://abdullah-asim-dev.vercel.app/projects/business-help",
     );
+  });
+
+  it("projectProductNode gives every featured project a truthful Product node", () => {
+    for (const project of featuredProjects) {
+      const node = projectProductNode(project);
+      expect(node["@type"]).toBe("Product");
+      expect(node.name).toBe(project.title);
+      expect(node.url).toBe(
+        `https://abdullah-asim-dev.vercel.app/projects/${projectSlug(project)}`,
+      );
+      /* Koi invented commerce facts nahi. */
+      expect(node.offers).toBeUndefined();
+      expect(node.aggregateRating).toBeUndefined();
+      expect(node.review).toBeUndefined();
+    }
   });
 });
 
