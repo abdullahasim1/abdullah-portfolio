@@ -24,7 +24,7 @@ export const PAGE_META = {
   "/certifications": {
     title: "Certifications — AWS, Anthropic & OpenAI | Abdullah Bin Asim",
     description:
-      "27 AWS, Anthropic and OpenAI certifications held by Abdullah Bin Asim — AWS Generative AI Developer Professional and Claude Certified Architect.",
+      "31 AWS, Anthropic and OpenAI certifications held by Abdullah Bin Asim — AWS Generative AI Developer Professional and Claude Certified Architect.",
   },
   "/services": {
     title: "Services — AI Automation, AWS & Full-Stack | Abdullah Bin Asim",

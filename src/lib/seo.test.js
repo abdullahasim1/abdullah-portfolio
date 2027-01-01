@@ -175,10 +175,10 @@ describe("routeSchema builders", () => {
 
 describe("llms files carry current entity facts", () => {
   for (const rel of ["public/llms.txt", "public/llms-full.txt", "public/index.md"]) {
-    it(`${rel}: no dead Credly URL; states 27 certifications and Lahore`, () => {
+    it(`${rel}: no dead Credly URL; states 31 certifications and Lahore`, () => {
       const text = readRoot(rel);
       expect(text).not.toContain("credly.com/users/abdullah-asim");
-      expect(text).toContain("27");
+      expect(text).toContain("31");
       expect(text).toContain("Lahore");
     });
   }
