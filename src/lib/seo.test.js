@@ -75,7 +75,15 @@ describe("index.html entity schema", () => {
     expect(person.hasCredential.length).toBeGreaterThanOrEqual(5);
     for (const cred of person.hasCredential) {
       expect(cred["@type"]).toBe("EducationalOccupationalCredential");
-      expect(allowed.has(cred.url), cred.name).toBe(true);
+      if (cred.url) {
+        expect(allowed.has(cred.url), cred.name).toBe(true);
+      } else {
+        // Private badge (owner decision): schema mein url nahi hota, aur
+        // data file mein bhi credentialUrl null hona chahiye.
+        const cert = certifications.find((c) => c.title === cred.name);
+        expect(cert, cred.name).toBeTruthy();
+        expect(cert.credentialUrl, cred.name).toBeNull();
+      }
     }
     const names = person.hasCredential.map((c) => c.name);
     expect(names).toContain("AWS Certified Generative AI Developer — Professional");
