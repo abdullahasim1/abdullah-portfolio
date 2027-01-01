@@ -8,7 +8,7 @@ const stats = [
   { icon: "code", num: "25+", label: "Projects Completed" },
   { icon: "users", num: "10+", label: "Happy Clients" },
   { icon: "bolt", num: "3+", label: "Years Experience" },
-  { icon: "award", num: `${certifications.length}+`, label: "Certifications" },
+  { icon: "award", num: `${certifications.length}`, label: "Certifications" },
 ];
 
 function StatIcon({ name }) {
