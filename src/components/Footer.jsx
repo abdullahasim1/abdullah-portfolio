@@ -72,7 +72,7 @@ const whatIDo = [
 const highlights = [
   { icon: "calendar", value: "3+", label: "Years Experience" },
   { icon: "layers", value: "25+", label: "Projects Shipped" },
-  { icon: "award", value: `${certifications.length}+`, label: "Certifications" },
+  { icon: "award", value: `${certifications.length}`, label: "Certifications" },
   { icon: "code", value: "15+", label: "Technologies" },
 ];
 

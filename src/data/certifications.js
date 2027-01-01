@@ -37,7 +37,7 @@ export const certifications = [
     title: "AWS Certified Cloud Practitioner",
     issuer: "Amazon Web Services (AWS)",
     date: "Dec 2026",
-    credentialUrl: "https://www.credly.com/badges/805c6f12-8c6a-4a66-a94e-7239310a189d",
+    credentialUrl: null, // Credly badge is Private (owner decision) - verify link returns "Unable to verify badge", so no verify link is shown
     skills: ["AWS Cloud", "Cloud Fundamentals", "AWS Services"],
     image:
       "https://images.credly.com/size/340x340/images/00634f82-b07f-4bbd-a6bb-53de397fc3a6/image.png",
