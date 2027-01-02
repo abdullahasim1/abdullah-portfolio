@@ -38,6 +38,7 @@ import {
   certificationsItemList,
   blogItemList,
   projectWorkNode,
+  projectProductNode,
   personNode,
   publisherNode,
   serviceNode,
@@ -333,6 +334,7 @@ for (const p of featuredProjects) {
     keep: [`code:${slug}`, "other"],
     extra: [
       personNode(),
+      projectProductNode(p),
       ...(hasCode ? [] : [projectWorkNode(p)]),
       breadcrumbList([
         { name: "Home", path: "/" },

@@ -23,7 +23,7 @@ React, Next.js, Node.js, TypeScript, Tailwind CSS, GSAP, Three.js, MySQL, AWS, C
 - 3+ Years Experience
 - 25+ Projects Done
 - 15+ Technologies
-- 27 Certifications
+- 31 Certifications
 - Open to full-time remote roles & freelance projects
 
 ## Services
@@ -146,7 +146,7 @@ Animated developer portfolio built with React 19, Vite, Tailwind CSS v4, and GSA
 
 ## Certifications
 
-27 certifications and credentials in total. Verified profiles: Credly (https://www.credly.com/users/abdullah-bin-asim.ed30d504) · Accredible (https://www.credential.net/profile/abdullahbinsim860299/wallet). Full list: https://abdullah-asim-dev.vercel.app/certifications
+31 certifications and credentials in total. Verified profiles: Credly (https://www.credly.com/users/abdullah-bin-asim.ed30d504) · Accredible (https://www.credential.net/profile/abdullahbinsim860299/wallet). Full list: https://abdullah-asim-dev.vercel.app/certifications
 
 ### AWS Certified Generative AI Developer — Professional
 - Issuer: Amazon Web Services (AWS)

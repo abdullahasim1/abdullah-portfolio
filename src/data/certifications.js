@@ -13,6 +13,46 @@ export const certifications = [
       "Professional-level credential for building and deploying production generative AI applications on AWS.",
   },
   {
+    id: "aws-fde-validated",
+    title: "AWS Partner: Forward Deployed Engineer (FDE) - Validated",
+    issuer: "AWS Training & Certification",
+    date: "Dec 2026",
+    credentialUrl: "https://www.credly.com/badges/e31d8733-d225-46b1-972a-5b30ca6bfc75",
+    skills: ["Agentic AI", "Forward Deployed Engineer", "AWS Partner"],
+    image:
+      "https://images.credly.com/size/340x340/images/1e9b7606-d621-4dc6-b85c-752e9cdc3a28/blob",
+  },
+  {
+    id: "aws-agentic-ai-demonstrated",
+    title: "AWS Agentic AI Demonstrated",
+    issuer: "AWS Training & Certification",
+    date: "Dec 2026",
+    credentialUrl: "https://www.credly.com/badges/cd90c4f8-ff0f-4be2-844d-f119e59c88b0",
+    skills: ["Agentic AI", "Amazon Bedrock", "Bedrock Guardrails"],
+    image:
+      "https://images.credly.com/size/340x340/images/6f40bf38-1725-40d8-99a2-f6bb1bafec0e/blob",
+  },
+  {
+    id: "aws-cloud-practitioner",
+    title: "AWS Certified Cloud Practitioner",
+    issuer: "Amazon Web Services (AWS)",
+    date: "Dec 2026",
+    credentialUrl: null, // Credly badge is Private (owner decision) - verify link returns "Unable to verify badge", so no verify link is shown
+    skills: ["AWS Cloud", "Cloud Fundamentals", "AWS Services"],
+    image:
+      "https://images.credly.com/size/340x340/images/00634f82-b07f-4bbd-a6bb-53de397fc3a6/image.png",
+  },
+  {
+    id: "aws-partner-agentic-ai-learning-plan",
+    title: "AWS Partner: Agentic AI Technical Learning Plan Assessment - Training Badge",
+    issuer: "AWS Training & Certification",
+    date: "Dec 2026",
+    credentialUrl: "https://www.credly.com/badges/904e06fa-ffea-4e80-bf7b-ca5047ed30a0",
+    skills: ["AI Agents", "Agentic AI", "AWS Partner"],
+    image:
+      "https://images.credly.com/size/340x340/images/88bc39e8-87f2-4e4b-8013-624d29e00e78/blob",
+  },
+  {
     id: "aws-genai-early-adopter",
     title: "Generative AI Developer — Early Adopter",
     issuer: "Amazon Web Services (AWS)",

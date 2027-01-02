@@ -1,6 +1,6 @@
 ---
 title: How much does it cost to hire an n8n developer in 2026?
-description: A practical pricing guide to hiring an n8n developer — what drives the cost, typical project tiers, n8n vs Zapier/Make at scale, and how to scope your automation project before you pay.
+description: Pricing guide to hiring an n8n developer — cost drivers, project tiers, n8n vs Zapier/Make at scale, and how to scope before you pay.
 date: 2026-10-02
 tags: n8n, Pricing, Freelance, Workflow Automation
 ---
@@ -85,6 +85,6 @@ Relevant work: [AI & workflow automation services](https://abdullah-asim-dev.ver
 ## Sources
 
 - [n8n pricing](https://n8n.io/pricing/) — official Cloud plans billed by monthly workflow executions, plus the free self-hosted Community Edition.
-- [n8n integrations documentation](https://docs.n8n.io/integrations/) — official docs for built-in nodes, HTTP Request and code nodes that drive integration effort.
-- [n8n Expert Partner network](https://n8n.io/experts/) — official directory for finding experienced n8n teams, useful when comparing hire options.
+- [n8n integrations documentation](https://docs.n8n.io/integrations) — official docs for built-in nodes, HTTP Request and code nodes that drive integration effort.
+- [n8n Expert Partner network](https://n8n.io/expert-partners/) — official directory for finding experienced n8n teams, useful when comparing hire options.
 - [Make pricing](https://www.make.com/en/pricing) — official credit-based billing used in the Zapier/Make cost comparison above.
