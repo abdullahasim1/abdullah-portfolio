@@ -4,7 +4,7 @@
 
 - Portfolio: https://abdullah-asim-dev.vercel.app/
 - GitHub: https://github.com/abdullahasim1
-- LinkedIn: https://www.linkedin.com/in/abdullahasim1/
+- LinkedIn: https://www.linkedin.com/in/abdullahasim1
 - Credly: https://www.credly.com/users/abdullah-bin-asim.ed30d504
 - Email: abdullah.gc.18@gmail.com
 
@@ -21,7 +21,7 @@ React, Next.js, Node.js, TypeScript, Tailwind CSS, GSAP, Three.js, Claude & AI A
 - 3+ Years Experience
 - 25+ Projects Done
 - 15+ Technologies
-- 27 Certifications
+- 31 Certifications
 
 ## Featured Projects
 
@@ -44,7 +44,7 @@ React, Next.js, Node.js, TypeScript, Tailwind CSS, GSAP, Three.js, Claude & AI A
 
 ## Certifications
 
-27 certifications and credentials in total — full list: https://abdullah-asim-dev.vercel.app/certifications
+31 certifications and credentials in total — full list: https://abdullah-asim-dev.vercel.app/certifications
 
 - AWS Certified Generative AI Developer – Professional
 - Claude Certified Architect – Foundations (Anthropic)
@@ -71,4 +71,4 @@ RSS: https://abdullah-asim-dev.vercel.app/rss.xml
 
 - Email: abdullah.gc.18@gmail.com
 - GitHub: https://github.com/abdullahasim1
-- LinkedIn: https://www.linkedin.com/in/abdullahasim1/
+- LinkedIn: https://www.linkedin.com/in/abdullahasim1

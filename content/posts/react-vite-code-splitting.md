@@ -1,6 +1,6 @@
 ---
 title: How I split a React 19 + Three.js app without breaking the bundle
-description: Practical patterns for code-splitting a Vite + React app that ships WebGL — lazy sections, manual chunks, module preload pitfalls, and the circular-dependency trap with react-three-fiber.
+description: Patterns for code-splitting a Vite + React app with WebGL — lazy sections, manual chunks, preload pitfalls, and the react-three-fiber trap.
 date: 2026-08-28
 tags: React, Vite, Architecture, Three.js
 ---

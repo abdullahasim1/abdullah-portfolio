@@ -14,6 +14,14 @@ const CREDLY_URL = "https://www.credly.com/users/abdullah-bin-asim.ed30d504";
 const DESCRIPTIONS = {
   "aws-genai-professional":
     "Build and deploy production generative AI applications on AWS.",
+  "aws-fde-validated":
+    "Validated forward deployed engineering for agentic AI — Ground, Orchestrate and Prove pathways.",
+  "aws-agentic-ai-demonstrated":
+    "Hands-on exam lab: troubleshooting and enhancing Bedrock Agents and Guardrails in a live AWS environment.",
+  "aws-cloud-practitioner":
+    "Foundational understanding of IT services and their uses in the AWS Cloud.",
+  "aws-partner-agentic-ai-learning-plan":
+    "Technical knowledge of agentic AI on AWS — agents, orchestration, foundation models and prompt engineering.",
   "aws-genai-early-adopter":
     "Early Adopter badge — among the first 5,000 holders of this credential worldwide.",
   "aws-ai-practitioner":

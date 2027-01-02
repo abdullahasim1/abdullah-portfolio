@@ -110,6 +110,30 @@ export function projectWorkNode(project) {
   };
 }
 
+/* Product node har featured project case study ke liye (Ahrefs
+   2026-12-28 crawl: "Product page missing Product schema" x5).
+   Sirf asal facts: title, description, image, tags. Koi price,
+   offer, rating ya review NAHI — ye projects bikne wali cheez
+   nahi hain, is liye offers/aggregateRating invent nahi karte. */
+/**
+ * @param {{ repoName: string, title: string, description: string, overview?: string, image?: string, tags?: string[] }} project
+ */
+export function projectProductNode(project) {
+  const caseUrl = `${SITE_URL}/projects/${projectSlug(project)}`;
+  return {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    "@id": `${caseUrl}#product`,
+    name: project.title,
+    description: project.overview || project.description,
+    url: caseUrl,
+    mainEntityOfPage: caseUrl,
+    ...(project.image ? { image: `${SITE_URL}${project.image}` } : {}),
+    ...(project.tags?.length ? { category: project.tags.join(", ") } : {}),
+    brand: { "@type": "Person", "@id": PERSON_ID, name: "Abdullah Bin Asim" },
+  };
+}
+
 export const PUBLISHER_ID = `${SITE_URL}/#organization`;
 export const SITE_EMAIL = "abdullah.gc.18@gmail.com";
 
@@ -130,7 +154,7 @@ export function personNode() {
     email: SITE_EMAIL,
     sameAs: [
       "https://github.com/abdullahasim1",
-      "https://www.linkedin.com/in/abdullahasim1/",
+      "https://www.linkedin.com/in/abdullahasim1",
       "https://www.credly.com/users/abdullah-bin-asim.ed30d504",
       "https://www.credential.net/profile/abdullahbinsim860299/wallet",
       "https://www.instagram.com/abdullah_asim2",

@@ -12,6 +12,7 @@ import {
   certificationsItemList,
   blogItemList,
   projectWorkNode,
+  projectProductNode,
   PERSON_ID,
 } from "./routeSchema";
 
@@ -74,7 +75,15 @@ describe("index.html entity schema", () => {
     expect(person.hasCredential.length).toBeGreaterThanOrEqual(5);
     for (const cred of person.hasCredential) {
       expect(cred["@type"]).toBe("EducationalOccupationalCredential");
-      expect(allowed.has(cred.url), cred.name).toBe(true);
+      if (cred.url) {
+        expect(allowed.has(cred.url), cred.name).toBe(true);
+      } else {
+        // Private badge (owner decision): schema mein url nahi hota, aur
+        // data file mein bhi credentialUrl null hona chahiye.
+        const cert = certifications.find((c) => c.title === cred.name);
+        expect(cert, cred.name).toBeTruthy();
+        expect(cert.credentialUrl, cred.name).toBeNull();
+      }
     }
     const names = person.hasCredential.map((c) => c.name);
     expect(names).toContain("AWS Certified Generative AI Developer — Professional");
@@ -155,14 +164,29 @@ describe("routeSchema builders", () => {
       "https://abdullah-asim-dev.vercel.app/projects/business-help",
     );
   });
+
+  it("projectProductNode gives every featured project a truthful Product node", () => {
+    for (const project of featuredProjects) {
+      const node = projectProductNode(project);
+      expect(node["@type"]).toBe("Product");
+      expect(node.name).toBe(project.title);
+      expect(node.url).toBe(
+        `https://abdullah-asim-dev.vercel.app/projects/${projectSlug(project)}`,
+      );
+      /* Koi invented commerce facts nahi. */
+      expect(node.offers).toBeUndefined();
+      expect(node.aggregateRating).toBeUndefined();
+      expect(node.review).toBeUndefined();
+    }
+  });
 });
 
 describe("llms files carry current entity facts", () => {
   for (const rel of ["public/llms.txt", "public/llms-full.txt", "public/index.md"]) {
-    it(`${rel}: no dead Credly URL; states 27 certifications and Lahore`, () => {
+    it(`${rel}: no dead Credly URL; states 31 certifications and Lahore`, () => {
       const text = readRoot(rel);
       expect(text).not.toContain("credly.com/users/abdullah-asim");
-      expect(text).toContain("27");
+      expect(text).toContain("31");
       expect(text).toContain("Lahore");
     });
   }

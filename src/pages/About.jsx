@@ -62,7 +62,7 @@ const STAT_ICONS = {
 const STATS = [
   { icon: "calendar", num: "3+", label: "Years Experience" },
   { icon: "layers", num: "25+", label: "Projects Shipped" },
-  { icon: "award", num: `${certifications.length}+`, label: "Certifications" },
+  { icon: "award", num: `${certifications.length}`, label: "Certifications" },
 ];
 
 /* preview: home par sirf header + photo + intro text — tech stack
