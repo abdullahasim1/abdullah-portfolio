@@ -1,6 +1,6 @@
 ---
 title: Cutting portfolio LCP from 3.7s to 0.9s — a real performance audit
-description: The exact fixes — code-splitting Three.js, deferring the service worker, rAF-throttling mouse handlers — that took my portfolio from a 3.7s LCP to 0.9s and what I measured at each step.
+description: The exact fixes — code-splitting Three.js, deferring the service worker, rAF-throttling handlers — that cut my portfolio LCP from 3.7s to 0.9s.
 date: 2026-09-12
 tags: Performance, Vite, Three.js, Core Web Vitals
 ---

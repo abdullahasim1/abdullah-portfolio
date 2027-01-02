@@ -89,7 +89,7 @@ const HIGHLIGHTS = [
     ),
   },
   {
-    value: `${certifications.length}+`,
+    value: `${certifications.length}`,
     label: "Certifications",
     icon: (
       <>
