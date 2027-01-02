@@ -1,7 +1,6 @@
 import React, { useState, useRef, useEffect } from "react";
 import { siWhatsapp, siGithub } from "simple-icons";
 import { useScrollReveal } from "../hooks";
-import { track } from "../lib/analytics";
 
 const EMAIL = "abdullah.gc.18@gmail.com";
 /* Web3Forms (free) — https://web3forms.com se email daal kar access key lein.
@@ -10,10 +9,14 @@ const WEB3FORMS_ACCESS_KEY = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY || "";
 
 const MIN_FILL_TIME = 1500; // 1.5s — bots instant submit karte hain
 
+function track(name, props) {
+  import("../lib/analytics").then((m) => m.track(name, props));
+}
+
 const contactInfo = [
   { kind: "mail", title: "Email", value: EMAIL, link: `mailto:${EMAIL}`, external: false },
   { kind: "whatsapp", title: "Phone / WhatsApp", value: "+92 307 0796208", link: "tel:+923070796208", external: false },
-  { kind: "linkedin", title: "LinkedIn", value: "abdullahasim1", link: "https://www.linkedin.com/in/abdullahasim1/", external: true },
+  { kind: "linkedin", title: "LinkedIn", value: "abdullahasim1", link: "https://www.linkedin.com/in/abdullahasim1", external: true },
   { kind: "github", title: "GitHub", value: "abdullahasim1", link: "https://github.com/abdullahasim1", external: true },
 ];
 
@@ -445,7 +448,7 @@ function Contact() {
                   {status === "sending" ? "Sending…" : status === "sent" ? "Sent ✓" : "Send Message"}
                 </button>
                 <a
-                  href="https://wa.link/o1bqnp"
+                  href="https://api.whatsapp.com/send?phone=923070796208"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-6 py-3.5 text-sm font-semibold text-slate-700 shadow-sm transition-colors hover:border-emerald-300 hover:text-emerald-700 dark:border-white/10 dark:bg-white/5 dark:text-slate-200"

@@ -17,7 +17,7 @@
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="n8n vs Make.com for small business automation — an honest 2026 comparison" />
-    <meta property="og:site_name" content="Abdullah Asim — Portfolio" />
+    <meta property="og:site_name" content="Abdullah Bin Asim — Portfolio" />
     <meta property="og:locale" content="en_US" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="n8n vs Make.com for small business automation — an honest 2026 comparison" />
@@ -86,16 +86,56 @@
     <main class="wrap">
       <a class="backlink" href="/blog">&larr; All Articles</a>
       <article class="card">
-        <p class="meta"><time datetime="2026-10-02">Oct 2, 2026</time> &middot; 5 min read</p>
+        <p class="meta"><time datetime="2026-10-02">Oct 2, 2026</time> &middot; 6 min read</p>
         <h1>n8n vs Make.com for small business automation — an honest 2026 comparison</h1>
         <p><span class="tag">n8n</span> <span class="tag">Make.com</span> <span class="tag">Automation</span> <span class="tag">Small Business</span></p>
         <img src="/blog/n8n-vs-make-small-business-automation.jpg" alt="n8n vs Make.com for small business automation — an honest 2026 comparison" width="1200" height="630" style="margin:16px 0 4px" />
         <div class="prose-content"><p>n8n and Make.com (formerly Integromat) are the two serious alternatives to Zapier for small businesses that have outgrown per-task pricing anxiety. They look similar on the surface — visual workflow builders, hundreds of integrations — but they are built on opposite philosophies. Here is an honest comparison from someone who builds on both.</p>
 <h2>The one-paragraph difference</h2>
-<p><strong>Make.com</strong> is a polished, fully-managed SaaS: you sign up, drag modules onto a canvas, and it runs. You pay per operation, and Make handles everything else. <strong>n8n</strong> is a fair-code automation platform you can self-host: more control, no per-execution fees on self-hosted, but you (or your developer) own the infrastructure. Make optimizes for convenience; n8n optimizes for control and cost-at-scale.</p>
+<p><strong>Make.com</strong> is a polished, fully-managed SaaS: you sign up, drag modules onto a canvas, and it runs. You pay per credit (formerly called an operation), and Make handles everything else. <strong>n8n</strong> is a fair-code automation platform you can self-host: more control, no per-execution fees on self-hosted, but you (or your developer) own the infrastructure. Make optimizes for convenience; n8n optimizes for control and cost-at-scale.</p>
+<table>
+<thead>
+<tr>
+<th>Dimension</th>
+<th>Make.com</th>
+<th>n8n</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Billing unit</td>
+<td>Credits (formerly operations) per module action (<a href="https://www.make.com/en/pricing">official pricing</a>)</td>
+<td>Workflow executions, not steps, on Cloud; none on self-hosted (<a href="https://n8n.io/pricing/">official pricing</a>)</td>
+</tr>
+<tr>
+<td>Entry price</td>
+<td>Free tier; paid plans listed from about <strong>$12/month for 10k credits</strong> (<a href="https://www.make.com/en/pricing">official pricing</a>)</td>
+<td>Free self-hosted Community Edition; Cloud plans listed from about <strong>€20/month billed annually</strong> (<a href="https://n8n.io/pricing/">official pricing</a>)</td>
+</tr>
+<tr>
+<td>Self-hosting</td>
+<td>SaaS-only</td>
+<td>Docker/self-host supported (<a href="https://docs.n8n.io/hosting/installation/">official docs</a>)</td>
+</tr>
+<tr>
+<td>Learning curve</td>
+<td>Gentler visual builder — my first-hand impression</td>
+<td>Steeper concepts (credentials, expressions, code) — my first-hand impression</td>
+</tr>
+<tr>
+<td>Custom code</td>
+<td>Limited; custom functions on higher tiers (<a href="https://www.make.com/en/pricing">official pricing</a>)</td>
+<td>First-class JavaScript/Python and HTTP nodes (<a href="https://docs.n8n.io/integrations/">official docs</a>)</td>
+</tr>
+<tr>
+<td>Best for</td>
+<td>Moderate volume, mainstream SaaS, fastest setup</td>
+<td>High volume, data control, AI agents, custom integrations</td>
+</tr>
+</tbody></table>
+<p>Listed prices are from the official pages at time of writing; verify current rates before budgeting.</p>
 <h2>Pricing: where the math actually matters</h2>
 <ul>
-<li><strong>Make.com</strong> charges by operations. A workflow with 10 steps processing 1,000 records consumes 10,000 operations. Plans are generous at the low end, but costs scale linearly with volume — heavy workflows get expensive fast.</li>
+<li><strong>Make.com</strong> bills by credits (called operations until recently). A workflow with 10 steps processing 1,000 records consumes roughly 10,000 credits — my arithmetic from Make&#39;s own billing definition. Plans are generous at the low end, but costs scale with volume — heavy workflows get expensive fast.</li>
 <li><strong>n8n</strong> (self-hosted) has no per-execution fee. Your cost is a VPS (often under $20/month for moderate workloads) plus setup and maintenance. n8n Cloud exists too, priced by executions, for those who want managed hosting without per-operation anxiety.</li>
 </ul>
 <p>The crossover point I see in practice: if your Make bill is consistently in the low hundreds per month, a self-hosted n8n setup usually pays for itself within a few months — including the one-time build cost. Below that, Make&#39;s convenience is worth the fee. (I break down the economics further in my <a href="https://abdullah-asim-dev.vercel.app/blog/how-much-does-it-cost-to-hire-n8n-developer-2026">n8n developer cost guide</a>.)</p>
@@ -127,6 +167,14 @@ Yes — the concepts transfer. I build on n8n, Make, and Zapier, and the right c
 <h2>The bottom line</h2>
 <p>There is no universal winner. Make.com is the best-managed automation SaaS for small businesses that value speed and simplicity. n8n is the best choice when volume, data control, or AI flexibility make per-operation pricing and SaaS-only hosting a bad fit. Decide on your numbers, not on hype.</p>
 <p>If you are weighing the two for your business — or staring at a Make/Zapier bill that keeps growing — <a href="https://abdullah-asim-dev.vercel.app/#contact">let&#39;s talk</a>. I help small businesses pick, build, and migrate automations, and I take on freelance n8n and AI automation projects as well as full-time remote roles.</p>
+<p>If you want a second opinion before choosing, see <a href="https://abdullah-asim-dev.vercel.app/services/ai-automation-workflows">AI &amp; workflow automation services</a> — I build on both platforms.</p>
+<h2>Sources</h2>
+<ul>
+<li><a href="https://www.make.com/en/pricing">Make pricing</a> — official credit billing, plan entry prices and custom-functions availability.</li>
+<li><a href="https://n8n.io/pricing/">n8n pricing</a> — official execution-based Cloud plans and the self-hosted Community Edition.</li>
+<li><a href="https://docs.n8n.io/integrations/">n8n integrations documentation</a> — official docs for built-in, HTTP Request and code nodes.</li>
+<li><a href="https://docs.n8n.io/hosting/installation/">n8n installation documentation</a> — official self-hosting reference.</li>
+</ul>
 </div>
         <p class="author-bio">Written by <a href="/">Abdullah Bin Asim</a> — AI Cloud Engineer &amp; Full-Stack Developer in Lahore, Pakistan. <a href="/projects">Projects</a> &middot; <a href="/#contact">Work with me</a>.</p>
       </article>
@@ -138,7 +186,7 @@ Yes — the concepts transfer. I build on n8n, Make, and Zapier, and the right c
     </main>
     <footer class="foot"><a href="/">Home</a> &middot; <a href="/blog">Blog</a></footer>
     <script type="application/ld+json">
-      {"@context":"https://schema.org","@type":"BlogPosting","headline":"n8n vs Make.com for small business automation — an honest 2026 comparison","description":"n8n vs Make.com compared on pricing, self-hosting, ease of use, integrations, and AI — plus a simple framework for which one your small business should pick.","datePublished":"2026-10-02","dateModified":"2026-10-02","url":"https://abdullah-asim-dev.vercel.app/blog/n8n-vs-make-small-business-automation","author":{"@type":"Person","@id":"https://abdullah-asim-dev.vercel.app/#person","name":"Abdullah Bin Asim","url":"https://abdullah-asim-dev.vercel.app/"},"publisher":{"@type":"Organization","@id":"https://abdullah-asim-dev.vercel.app/#organization","name":"Abdullah Asim — Portfolio","url":"https://abdullah-asim-dev.vercel.app/","logo":{"@type":"ImageObject","url":"https://abdullah-asim-dev.vercel.app/icon-512.png","width":512,"height":512}},"mainEntityOfPage":"https://abdullah-asim-dev.vercel.app/blog/n8n-vs-make-small-business-automation","image":"https://abdullah-asim-dev.vercel.app/blog/n8n-vs-make-small-business-automation.jpg"}
+      {"@context":"https://schema.org","@type":"BlogPosting","headline":"n8n vs Make.com for small business automation — an honest 2026 comparison","description":"n8n vs Make.com compared on pricing, self-hosting, ease of use, integrations, and AI — plus a simple framework for which one your small business should pick.","datePublished":"2026-10-02","dateModified":"2026-10-02","url":"https://abdullah-asim-dev.vercel.app/blog/n8n-vs-make-small-business-automation","author":{"@type":"Person","@id":"https://abdullah-asim-dev.vercel.app/#person","name":"Abdullah Bin Asim","url":"https://abdullah-asim-dev.vercel.app/"},"publisher":{"@type":"Organization","@id":"https://abdullah-asim-dev.vercel.app/#organization","name":"Abdullah Bin Asim — Portfolio","url":"https://abdullah-asim-dev.vercel.app/","logo":{"@type":"ImageObject","url":"https://abdullah-asim-dev.vercel.app/icon-512.png","width":512,"height":512}},"mainEntityOfPage":"https://abdullah-asim-dev.vercel.app/blog/n8n-vs-make-small-business-automation","image":"https://abdullah-asim-dev.vercel.app/blog/n8n-vs-make-small-business-automation.jpg"}
     </script>
     <script type="application/ld+json">
       {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://abdullah-asim-dev.vercel.app/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://abdullah-asim-dev.vercel.app/blog"},{"@type":"ListItem","position":3,"name":"n8n vs Make.com for small business automation — an honest 2026 comparison","item":"https://abdullah-asim-dev.vercel.app/blog/n8n-vs-make-small-business-automation"}]}

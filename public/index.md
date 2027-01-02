@@ -1,10 +1,10 @@
 # Abdullah Bin Asim — Full Stack Developer & AI Builder
 
-> Full Stack Developer · AI & Automation — AWS Generative AI certified. I build fast, scalable products with clean code and stunning design.
+> Abdullah Bin Asim is an AI Cloud Engineer & Full-Stack Developer based in Lahore, Pakistan. He works at Experts Cloud, where he builds Generative AI applications on AWS Bedrock, and is Founder & CTO of DevRox, an AI, automation & software agency. He holds the AWS Certified Generative AI Developer – Professional (Early Adopter) and Claude Certified Architect – Foundations credentials, and has shipped 25+ projects.
 
 - Portfolio: https://abdullah-asim-dev.vercel.app/
 - GitHub: https://github.com/abdullahasim1
-- LinkedIn: https://www.linkedin.com/in/abdullahasim1/
+- LinkedIn: https://www.linkedin.com/in/abdullahasim1
 - Credly: https://www.credly.com/users/abdullah-bin-asim.ed30d504
 - Email: abdullah.gc.18@gmail.com
 
@@ -21,7 +21,7 @@ React, Next.js, Node.js, TypeScript, Tailwind CSS, GSAP, Three.js, Claude & AI A
 - 3+ Years Experience
 - 25+ Projects Done
 - 15+ Technologies
-- 27 Certifications
+- 31 Certifications
 
 ## Featured Projects
 
@@ -44,7 +44,7 @@ React, Next.js, Node.js, TypeScript, Tailwind CSS, GSAP, Three.js, Claude & AI A
 
 ## Certifications
 
-27 certifications and credentials in total — full list: https://abdullah-asim-dev.vercel.app/certifications
+31 certifications and credentials in total — full list: https://abdullah-asim-dev.vercel.app/certifications
 
 - AWS Certified Generative AI Developer – Professional
 - Claude Certified Architect – Foundations (Anthropic)
@@ -59,7 +59,7 @@ React, Next.js, Node.js, TypeScript, Tailwind CSS, GSAP, Three.js, Claude & AI A
 - [How I automated hiring communication with AI workflows — a HireGen AI case study](https://abdullah-asim-dev.vercel.app/blog/how-i-automated-hiring-with-ai-workflows) — Case study: building HireGen AI, a hiring automation platform with AI resume matching, automated candidate email sequences, and skill-gap analytics — and what it taught me about automation that actually ships. (Oct 2, 2026)
 - [How much does it cost to hire an n8n developer in 2026?](https://abdullah-asim-dev.vercel.app/blog/how-much-does-it-cost-to-hire-n8n-developer-2026) — A practical pricing guide to hiring an n8n developer — what drives the cost, typical project tiers, n8n vs Zapier/Make at scale, and how to scope your automation project before you pay. (Oct 2, 2026)
 - [n8n vs Make.com for small business automation — an honest 2026 comparison](https://abdullah-asim-dev.vercel.app/blog/n8n-vs-make-small-business-automation) — n8n vs Make.com compared on pricing, self-hosting, ease of use, integrations, and AI — plus a simple framework for which one your small business should pick. (Oct 2, 2026)
-- [Cutting portfolio LCP from 3.7s to 0.9s — a real performance audit](https://abdullah-asim-dev.vercel.app/blog/lcp-3-7s-to-0-9s) — The exact fixes — code-splitting Three.js, deferring the service worker, rAF-throttling mouse handlers — that took my portfolio from a 0.9s LCP and what I measured at each step. (Sep 12, 2026)
+- [Cutting portfolio LCP from 3.7s to 0.9s — a real performance audit](https://abdullah-asim-dev.vercel.app/blog/lcp-3-7s-to-0-9s) — The exact fixes — code-splitting Three.js, deferring the service worker, rAF-throttling mouse handlers — that took my portfolio from a 3.7s LCP to 0.9s and what I measured at each step. (Sep 12, 2026)
 - [How I split a React 19 + Three.js app without breaking the bundle](https://abdullah-asim-dev.vercel.app/blog/react-vite-code-splitting) — Practical patterns for code-splitting a Vite + React app that ships WebGL — lazy sections, manual chunks, module preload pitfalls, and the circular-dependency trap with react-three-fiber. (Aug 28, 2026)
 - [AWS Certified Generative AI Developer (Professional) — my study path](https://abdullah-asim-dev.vercel.app/blog/aws-genai-developer-professional) — A practical, exam-aligned breakdown of how I prepared for the AWS Generative AI Developer Professional certification — Bedrock, RAG, evaluation, safety, and cost trade-offs. (Jul 15, 2026)
 
@@ -71,4 +71,4 @@ RSS: https://abdullah-asim-dev.vercel.app/rss.xml
 
 - Email: abdullah.gc.18@gmail.com
 - GitHub: https://github.com/abdullahasim1
-- LinkedIn: https://www.linkedin.com/in/abdullahasim1/
+- LinkedIn: https://www.linkedin.com/in/abdullahasim1

@@ -41,8 +41,11 @@ export function projectsItemList() {
     itemListElement: featuredProjects.map((p, i) => ({
       "@type": "ListItem",
       position: i + 1,
-      name: p.title,
-      url: `${SITE_URL}/projects/${projectSlug(p)}`,
+      item: {
+        "@type": "CreativeWork",
+        name: p.title,
+        url: `${SITE_URL}/projects/${projectSlug(p)}`,
+      },
     })),
   };
 }
@@ -77,8 +80,11 @@ export function blogItemList(posts) {
     itemListElement: posts.map((p, i) => ({
       "@type": "ListItem",
       position: i + 1,
-      name: p.title,
-      url: `${SITE_URL}/blog/${p.slug}`,
+      item: {
+        "@type": "BlogPosting",
+        name: p.title,
+        url: `${SITE_URL}/blog/${p.slug}`,
+      },
     })),
   };
 }
@@ -104,6 +110,30 @@ export function projectWorkNode(project) {
   };
 }
 
+/* Product node har featured project case study ke liye (Ahrefs
+   2026-12-28 crawl: "Product page missing Product schema" x5).
+   Sirf asal facts: title, description, image, tags. Koi price,
+   offer, rating ya review NAHI — ye projects bikne wali cheez
+   nahi hain, is liye offers/aggregateRating invent nahi karte. */
+/**
+ * @param {{ repoName: string, title: string, description: string, overview?: string, image?: string, tags?: string[] }} project
+ */
+export function projectProductNode(project) {
+  const caseUrl = `${SITE_URL}/projects/${projectSlug(project)}`;
+  return {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    "@id": `${caseUrl}#product`,
+    name: project.title,
+    description: project.overview || project.description,
+    url: caseUrl,
+    mainEntityOfPage: caseUrl,
+    ...(project.image ? { image: `${SITE_URL}${project.image}` } : {}),
+    ...(project.tags?.length ? { category: project.tags.join(", ") } : {}),
+    brand: { "@type": "Person", "@id": PERSON_ID, name: "Abdullah Bin Asim" },
+  };
+}
+
 export const PUBLISHER_ID = `${SITE_URL}/#organization`;
 export const SITE_EMAIL = "abdullah.gc.18@gmail.com";
 
@@ -121,10 +151,10 @@ export function personNode() {
     name: "Abdullah Bin Asim",
     url: `${SITE_URL}/`,
     jobTitle: "AI Cloud Engineer & Full Stack Developer",
-    email: `mailto:${SITE_EMAIL}`,
+    email: SITE_EMAIL,
     sameAs: [
       "https://github.com/abdullahasim1",
-      "https://www.linkedin.com/in/abdullahasim1/",
+      "https://www.linkedin.com/in/abdullahasim1",
       "https://www.credly.com/users/abdullah-bin-asim.ed30d504",
       "https://www.credential.net/profile/abdullahbinsim860299/wallet",
       "https://www.instagram.com/abdullah_asim2",
@@ -162,20 +192,12 @@ export function serviceNode(service) {
     name: service.title,
     description: service.short,
     url: `${SITE_URL}/services/${service.slug}`,
-    serviceType: service.title,
+    serviceType: [service.title, ...service.deliverables],
     provider: { "@id": PERSON_ID },
     areaServed: [
       { "@type": "Country", name: "Pakistan" },
       { "@type": "Place", name: "Worldwide (remote)" },
     ],
-    hasOfferCatalog: {
-      "@type": "OfferCatalog",
-      name: `${service.title} deliverables`,
-      itemListElement: service.deliverables.map((item) => ({
-        "@type": "Offer",
-        itemOffered: { "@type": "Service", name: item },
-      })),
-    },
   };
 }
 

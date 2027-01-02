@@ -1,18 +1,14 @@
 import React, { useEffect, useRef } from "react";
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import MagneticButton from "../components/MagneticButton";
 import { goSection } from "../lib/router";
 import { techStack } from "../data/techLogos";
 import { certifications } from "../data/certifications";
 
-gsap.registerPlugin(ScrollTrigger);
-
 const stats = [
   { icon: "code", num: "25+", label: "Projects Completed" },
   { icon: "users", num: "10+", label: "Happy Clients" },
   { icon: "bolt", num: "3+", label: "Years Experience" },
-  { icon: "award", num: `${certifications.length}+`, label: "Certifications" },
+  { icon: "award", num: `${certifications.length}`, label: "Certifications" },
 ];
 
 function StatIcon({ name }) {
@@ -56,7 +52,7 @@ const socials = [
   },
   {
     label: "LinkedIn",
-    href: "https://www.linkedin.com/in/abdullahasim1/",
+    href: "https://www.linkedin.com/in/abdullahasim1",
     path: "M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 11-.001-4.124 2.062 2.062 0 01.001 4.124zM7.119 20.452H3.554V9h3.565v11.452z",
   },
 ];
@@ -93,43 +89,49 @@ function HeroChip({ item, className = "", delay = "0s" }) {
   );
 }
 
-function Home({ introDone = true }) {
+function Home() {
   const sectionRef = useRef(null);
   const visualRef = useRef(null);
 
   useEffect(() => {
-    if (!introDone || !sectionRef.current) return;
-    const ctx = gsap.context(() => {
-      /* Sirf transform animate karo — opacity 0 se start karne par LCP
-         element JS chalne tak invisible rehta tha. Content pehli paint se
-         visible hai, animation sirf movement hai. */
-      gsap.from("[data-hero-stagger]", {
-        y: 30,
-        duration: 1.1,
-        stagger: 0.13,
-        ease: "power3.out",
-        delay: 0.15,
-      });
-    }, sectionRef);
-    return () => ctx.revert();
-  }, [introDone]);
+    if (!sectionRef.current) return undefined;
+    let cancelled = false;
+    let ctx;
+    let tween;
 
-  /* Hero visual par halka scroll parallax — inkwell-style scrub feel */
-  useEffect(() => {
-    if (!visualRef.current) return;
-    const tween = gsap.to(visualRef.current, {
-      yPercent: 6,
-      ease: "none",
-      scrollTrigger: {
-        trigger: sectionRef.current,
-        start: "top top",
-        end: "bottom top",
-        scrub: 0.6,
+    Promise.all([import("gsap"), import("gsap/ScrollTrigger")]).then(
+      ([{ gsap }, { ScrollTrigger }]) => {
+        if (cancelled) return;
+        gsap.registerPlugin(ScrollTrigger);
+        ctx = gsap.context(() => {
+          gsap.from("[data-hero-stagger]", {
+            y: 30,
+            duration: 1.1,
+            stagger: 0.13,
+            ease: "power3.out",
+            delay: 0.15,
+          });
+        }, sectionRef);
+        if (visualRef.current) {
+          tween = gsap.to(visualRef.current, {
+            yPercent: 6,
+            ease: "none",
+            scrollTrigger: {
+              trigger: sectionRef.current,
+              start: "top top",
+              end: "bottom top",
+              scrub: 0.6,
+            },
+          });
+        }
       },
-    });
+    );
+
     return () => {
-      tween.scrollTrigger?.kill();
-      tween.kill();
+      cancelled = true;
+      ctx?.revert();
+      tween?.scrollTrigger?.kill();
+      tween?.kill();
     };
   }, []);
 

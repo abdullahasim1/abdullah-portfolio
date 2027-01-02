@@ -63,7 +63,13 @@ describe("certifications data", () => {
       expect(c.issuer, "issuer").toBeTruthy();
       expect(c.date, "date").toBeTruthy();
       expect(c.skills?.length, "skills").toBeGreaterThan(0);
-      expectPublicFile(c.image);
+      // Official Credly badge images may be served from images.credly.com;
+      // every other certification image must be a local public asset.
+      if (c.image.startsWith("https://")) {
+        expect(c.image, c.id).toMatch(/^https:\/\/images\.credly\.com\//);
+      } else {
+        expectPublicFile(c.image);
+      }
     }
   });
 
@@ -90,7 +96,10 @@ describe("certifications data", () => {
     for (const rel of files) {
       const src = fs.readFileSync(path.join(root, rel), "utf8");
       // Certifications stat entry ka number data se derive ho, hardcode na ho.
-      expect(src, rel).toMatch(/certifications\.length\}\+`/);
+      expect(src, rel).toMatch(/certifications\.length\}`/);
+
+      // Exact total hai, "31+" jaisa inflated claim nahi.
+      expect(src, rel).not.toContain("certifications.length}+`");
       expect(src, rel).toContain('label: "Certifications"');
       expect(src, rel).not.toContain('"11+"');
     }

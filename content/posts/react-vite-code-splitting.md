@@ -1,6 +1,6 @@
 ---
 title: How I split a React 19 + Three.js app without breaking the bundle
-description: Practical patterns for code-splitting a Vite + React app that ships WebGL — lazy sections, manual chunks, module preload pitfalls, and the circular-dependency trap with react-three-fiber.
+description: Patterns for code-splitting a Vite + React app with WebGL — lazy sections, manual chunks, preload pitfalls, and the react-three-fiber trap.
 date: 2026-08-28
 tags: React, Vite, Architecture, Three.js
 ---
@@ -44,3 +44,10 @@ A `setTimeout(() => mountBackground(), 2000)` fires during a user's scroll and c
 ## Rule of thumb
 
 If a chunk contains **zero bytes of content the user came for**, it must not be in the critical path. Split it, preload-guard it, and verify on a throttled mobile profile — not in your devtools on fibre.
+
+## Sources
+
+- [Vite build features](https://vite.dev/guide/features#build-optimizations) — official docs for code splitting and generated `modulepreload` directives.
+- [React `lazy`](https://react.dev/reference/react/lazy) — official reference for deferring component code behind `<Suspense>`.
+- [MDN: `requestIdleCallback()`](https://developer.mozilla.org/en-US/docs/Web/API/Window/requestIdleCallback) — primary reference for idle-deferred work.
+- Bundle-splitting and throttled-profile observations are my own measurements on this portfolio, not third-party benchmarks.

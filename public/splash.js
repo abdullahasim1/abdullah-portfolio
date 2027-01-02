@@ -1,6 +1,6 @@
 /**
- * Instant Pure JS Splash Screen Controller
- * Runs synchronously in <head> to prevent FOUC / delayed flashes.
+ * Fast decorative splash controller (~250ms).
+ * Content paints immediately; overlay never hides #root.
  */
 (function () {
   try {
@@ -39,7 +39,7 @@
         splash.parentNode.removeChild(splash);
       }
       document.documentElement.classList.add("aa-splash-done");
-    }, 560);
+    }, 80);
   }
 
   window.finishSplash = finishSplash;
@@ -66,7 +66,7 @@
     }
 
     var startTime = null;
-    var duration = 1200; // 1.2s smooth animation
+    var duration = 140;
 
     function step(timestamp) {
       if (splashDone) return;
@@ -81,7 +81,7 @@
 
       if (progress >= 100) {
         if (label) label.textContent = "Welcome to my portfolio";
-        setTimeout(finishSplash, 240);
+        setTimeout(finishSplash, 30);
       } else {
         requestAnimationFrame(step);
       }
